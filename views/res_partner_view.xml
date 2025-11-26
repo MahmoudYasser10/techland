@@ -1,0 +1,45 @@
+
+<odoo>
+    <!--Tree-->
+    <record id="partner_tree_view" model="ir.ui.view">
+        <field name="name">res.partner.tree.region</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='email']" position="after">
+                <field name="region_id"/>
+            </xpath>
+        </field>
+    </record>
+    <!--Form-->
+    <record id="partner_form_view" model="ir.ui.view">
+        <field name="name">res.partner.credit.limit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="region_id"/>
+            </xpath>
+            <xpath expr="//group[1]" position="inside">
+                <field name="is_user" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='use_partner_credit_limit']" position="attributes">
+                <attribute name="readonly">not is_user</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!--Search-->
+    <record id="view_partner_search_region" model="ir.ui.view">
+        <field name="name">res.partner.search.region</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/> <!-- replace with actual search view -->
+        <field name="arch" type="xml">
+            <xpath expr="//search/group[1]" position="inside">
+                <filter string="Region" name="group_by_region" context="{'group_by':'region_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
+

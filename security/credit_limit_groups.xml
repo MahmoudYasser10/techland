@@ -1,0 +1,5 @@
+<odoo>
+    <record id="group_edit_credit_limit" model="res.groups">
+        <field name="name">Edit Credit Limit</field>
+    </record>
+</odoo>
